@@ -4,460 +4,514 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luis Felipe Quineper Jr. — QA Engineer</title>
+  <meta name="description" content="Quality Assurance Engineer especializado em automação E2E com Playwright, testes de API, performance com K6 e qualidade em produtos de alta escala." />
+  <meta property="og:title" content="Luis Felipe Quineper Jr. — QA Engineer" />
+  <meta property="og:description" content="Qualidade de ponta a ponta para produtos que atendem milhões de usuários." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><path d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    // Aplica o tema antes do primeiro paint para evitar "flash"
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body>
 
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
+
   <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">
-        <span class="dot-green"></span>~/flpquineper
+  <header class="navbar" id="navbar">
+    <nav class="nav-container" aria-label="Principal">
+      <a href="#hero" class="nav-logo" aria-label="Início">
+        <span class="logo-mark">LQ</span>
+        <span class="logo-text">Luis Quineper</span>
       </a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+
       <ul class="nav-links" id="nav-links">
         <li><a href="#sobre" class="nav-link">Sobre</a></li>
-        <li><a href="#stack" class="nav-link">Skills</a></li>
-        <li><a href="#projetos" class="nav-link">Projetos</a></li>
+        <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
+        <li><a href="#entregas" class="nav-link">Entregas</a></li>
         <li><a href="#trajetoria" class="nav-link">Experiência</a></li>
-        <li><a href="#educacao" class="nav-link">Educação</a></li>
+        <li><a href="#stack" class="nav-link">Stack</a></li>
         <li><a href="#contato" class="nav-link">Contato</a></li>
       </ul>
-      <a href="#contato" class="nav-badge">
-        <span class="dot-green"></span>disponível
-      </a>
-    </div>
-  </nav>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-container">
-      <div class="hero-tags reveal">
-        <span class="tag">QA Engineer</span>
-        <span class="tag">Pelotas, RS</span>
-        <span class="tag">Remoto</span>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="curriculo.pdf" download class="btn btn-sm btn-ghost nav-cv">CV</a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
       </div>
-      <h1 class="hero-name reveal">
-        <span class="name-line">Luis Felipe</span>
-        <span class="name-line accent-name">Quineper Jr.</span>
-      </h1>
-      <p class="hero-sub reveal">
-        <span class="dash">—</span>
-        <span class="hero-role">Quality Assurance Engineer</span>
-        <span class="dash">—</span>
-      </p>
-      <p class="hero-desc reveal">
-        Engenheiro de QA com foco em produtos de alta escala. Garante a resiliência de aplicações críticas com automação avançada (Playwright, K6, CI/CD) em ambientes que atendem milhões de usuários.
-      </p>
-      <div class="hero-cta reveal">
-        <a href="#contato" class="btn-primary">Vamos conversar</a>
-        <a href="curriculo.pdf" download class="btn-outline">Baixar CV ↓</a>
-      </div>
-      <div class="hero-social reveal">
-        <a href="https://github.com/flpquineper" target="_blank" rel="noopener" aria-label="GitHub" class="social-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/luisfelipequineperjr" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-        <a href="https://instagram.com/felipequineperjr" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="hero-bg-grid"></div>
-  </section>
+    </nav>
+  </header>
 
-  <!-- SECTION 01 - SOBRE -->
-  <section class="section" id="sobre">
-    <div class="container">
-      <div class="section-label reveal">
-        <span class="section-num">01</span>
-        <span class="section-divider">———</span>
-        <span>SOBRE</span>
-      </div>
-      <h2 class="section-title reveal">Qualidade que escala junto com o produto.</h2>
-      <div class="sobre-grid">
-        <div class="sobre-text reveal">
-          <p>Engenheiro de Qualidade focado em produtos de alta escala, com experiência consolidada na garantia de resiliência para aplicações críticas.</p>
-          <p>Garanti a resiliência de aplicações em uma plataforma com <span class="text-green">22 milhões de usuários mensais</span>, sempre buscando confiabilidade através de testes automatizados, performance e validações de API em escala.</p>
-          <p>Atualmente faço parte da DEx01, assegurando a estabilidade de plataformas web do <span class="text-green">Grupo Toyota</span> em todo o território LATAM.</p>
-        </div>
-        <div class="stats-grid reveal">
-          <div class="stat-card">
-            <span class="stat-num">22M+</span>
-            <span class="stat-label">usuários mensais impactados</span>
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="status-pill reveal">
+            <span class="status-dot"></span>Disponível para novas oportunidades
+          </span>
+
+          <h1 class="hero-title reveal">
+            Qualidade de ponta a ponta para produtos que atendem <span class="accent">milhões de usuários</span>.
+          </h1>
+
+          <p class="hero-desc reveal">
+            Sou <strong>Luis Felipe Quineper Jr.</strong>, Quality Assurance Engineer. Atuo em todo o ciclo de desenvolvimento — do refinamento ao deploy — com automação E2E em Playwright, testes de API, performance e uma mentalidade <em>shift-left</em> que evita bugs antes de existirem.
+          </p>
+
+          <div class="hero-cta reveal">
+            <a href="#entregas" class="btn btn-primary">
+              Ver entregas
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="curriculo.pdf" download class="btn btn-ghost">Baixar currículo</a>
           </div>
-          <div class="stat-card">
-            <span class="stat-num">3+</span>
-            <span class="stat-label">anos em QA</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">E2E</span>
-            <span class="stat-label">automação Playwright</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">LATAM</span>
-            <span class="stat-label">cobertura multi-país</span>
+
+          <div class="hero-meta reveal">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Pelotas, RS · Remoto
+            </span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <a href="https://github.com/flpquineper" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/luis-felipe-quineper-jr-/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SECTION 02 - STACK -->
-  <section class="section" id="stack">
-    <div class="container">
-      <div class="section-label reveal">
-        <span class="section-num">02</span>
-        <span class="section-divider">———</span>
-        <span>STACK</span>
-      </div>
-      <h2 class="section-title reveal">Hard skills &amp; soft skills.</h2>
-      <div class="stack-grid">
-        <div class="skills-hard reveal">
-          <div class="skill-category">
-            <span class="skill-cat-title">AUTOMAÇÃO</span>
-            <div class="skill-tags">
-              <span class="skill-tag">Playwright</span>
-              
-              <span class="skill-tag">Cypress</span>
-            </div>
+        <!-- Card visual: checklist de qualidade -->
+        <aside class="hero-card reveal" aria-label="Áreas de atuação em qualidade">
+          <div class="hero-card-head">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">quality-suite</span>
           </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">API TESTING</span>
-            <div class="skill-tags">
-              <span class="skill-tag">Postman</span>
-              <span class="skill-tag">Insomnia</span>
-              <span class="skill-tag">REST Assured</span>
-              <span class="skill-tag">Swagger</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">CI/CD &amp; DEVOPS</span>
-            <div class="skill-tags">
-              <span class="skill-tag">GitHub Actions</span>
-              <span class="skill-tag">Docker</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">METODOLOGIAS</span>
-            <div class="skill-tags">
-              <span class="skill-tag">Shift-left</span>
-              <span class="skill-tag">Agile</span>
-              <span class="skill-tag">Scrum</span>
-              <span class="skill-tag">Kanban</span>
-              <span class="skill-tag">BDD</span>
-              <span class="skill-tag">Gherkin</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">CLOUD</span>
-            <div class="skill-tags">
-              <span class="skill-tag">AWS (Familiar)</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">PERFORMANCE / CARGA</span>
-            <div class="skill-tags">
-              <span class="skill-tag">K6</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">LINGUAGENS</span>
-            <div class="skill-tags">
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">SQL</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">GESTÃO</span>
-            <div class="skill-tags">
-              <span class="skill-tag">Jira</span>
-              <span class="skill-tag">Trello</span>
-              <span class="skill-tag">AIO Tests</span>
-              <span class="skill-tag">XRay</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <span class="skill-cat-title">BANCOS DE DADOS</span>
-            <div class="skill-tags">
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">MongoDB</span>
-            </div>
-          </div>
-        </div>
-        <div class="skills-soft reveal">
-          <h3 class="soft-title">SOFT SKILLS</h3>
-          <ul class="soft-list">
-            <li><span class="arrow">►</span> Escrita clara e concisa</li>
-            <li><span class="arrow">►</span> Escuta ativa</li>
-            <li><span class="arrow">►</span> Feedback construtivo</li>
-            <li><span class="arrow">►</span> Resolução de problemas</li>
-            <li><span class="arrow">►</span> Pensamento crítico</li>
-            <li><span class="arrow">►</span> Atenção aos detalhes</li>
-            <li><span class="arrow">►</span> Trabalho em equipe e empatia</li>
-            <li><span class="arrow">►</span> Proatividade e responsabilidade</li>
-            <li><span class="arrow">►</span> Adaptabilidade</li>
+          <ul class="check-list">
+            <li><span class="check">✓</span><span class="mono">e2e</span><span>Fluxos críticos de usuário</span></li>
+            <li><span class="check">✓</span><span class="mono">api</span><span>Contratos &amp; integrações</span></li>
+            <li><span class="check">✓</span><span class="mono">perf</span><span>Carga &amp; stress com K6</span></li>
+            <li><span class="check">✓</span><span class="mono">i18n</span><span>Multi-país · LATAM</span></li>
+            <li><span class="check">✓</span><span class="mono">bdd</span><span>Requisitos sem ambiguidade</span></li>
+            <li><span class="check">✓</span><span class="mono">ci</span><span>Regressão no pipeline</span></li>
           </ul>
+          <div class="hero-card-foot mono">
+            <span class="accent">all checks passed</span>
+            <span>playwright · k6 · postman</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Métricas -->
+      <div class="container">
+        <dl class="metrics reveal">
+          <div class="metric">
+            <dt>Usuários mensais na plataforma</dt>
+            <dd><span class="count" data-target="22">22</span>M+</dd>
+          </div>
+          <div class="metric">
+            <dt>Anos em Quality Assurance</dt>
+            <dd>3+</dd>
+          </div>
+          <div class="metric">
+            <dt>Cobertura multi-país</dt>
+            <dd>LATAM</dd>
+          </div>
+          <div class="metric">
+            <dt>Ciclo de desenvolvimento</dt>
+            <dd>SDLC</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 01 SOBRE -->
+    <section class="section" id="sobre">
+      <div class="container two-col">
+        <header class="section-head reveal">
+          <span class="eyebrow">01 · Sobre</span>
+          <h2 class="section-title">Qualidade que escala junto com o produto.</h2>
+        </header>
+        <div class="prose reveal">
+          <p>Sou Engenheiro de Qualidade formado em Análise e Desenvolvimento de Sistemas pelo Senac, com foco em <strong>produtos de alta escala</strong>. Garanti a resiliência de aplicações críticas em uma plataforma com <strong>22 milhões de usuários mensais</strong>, operando em ambientes de alto tráfego.</p>
+          <p>Participo ativamente de todo o SDLC sob metodologias ágeis, contribuindo diretamente para iniciativas de <strong>recorrência e aumento do tempo de tela</strong> do cliente. Hoje, de volta à <strong>Atlas Technologies</strong>, atuo na qualidade do produto <strong>Fatal Model</strong>, depois de uma passagem pela DEx01 assegurando a estabilidade das plataformas web do <strong>Grupo Toyota</strong> em toda a América Latina.</p>
+          <p>Antes da tecnologia, passei mais de cinco anos na área comercial — experiência que trouxe para o QA uma comunicação clara com stakeholders e um olhar genuíno para a experiência do cliente.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 03 - PROJETOS -->
-  <section class="section" id="projetos">
-    <div class="container">
-      <div class="section-label reveal">
-        <span class="section-num">03</span>
-        <span class="section-divider">———</span>
-        <span>PROJETOS</span>
+    <!-- 02 DIFERENCIAIS -->
+    <section class="section section-alt" id="diferenciais">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">02 · Diferenciais</span>
+          <h2 class="section-title">O que eu trago para o time.</h2>
+          <p class="section-lead">Pontos fortes que aparecem em todas as minhas entregas.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Automação que escala</h3>
+            <p>Desenvolvo e evoluo frameworks com Playwright + TypeScript que reduzem o tempo de regressão e ampliam a cobertura em fluxos de alto tráfego.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Experiência em alta escala</h3>
+            <p>Validei aplicações críticas para uma base de 22M de usuários/mês, onde cada regressão tem impacto real em negócio e retenção.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Shift-left com BDD</h3>
+            <p>Modelo cenários em Gherkin ainda no refinamento, eliminando ambiguidades nos requisitos antes do desenvolvimento começar.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <h3>APIs &amp; integrações</h3>
+            <p>Valido segurança, performance e funcionalidade de integrações com testes de API automatizados e manuais (Postman, REST Assured).</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Qualidade multi-país</h3>
+            <p>Garanto localização, performance e funcionamento de features em múltiplos países e idiomas, alinhado a padrões globais de marca.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Comunicação com o negócio</h3>
+            <p>Background comercial que me ajuda a traduzir riscos técnicos em impacto de negócio e alinhar qualidade aos objetivos da squad.</p>
+          </article>
+        </div>
+
+        <!-- Processo -->
+        <div class="process reveal">
+          <h3 class="process-title">Como eu garanto qualidade</h3>
+          <ol class="process-steps">
+            <li><span class="step-num">01</span><strong>Refinamento</strong><span>Critérios de aceite e cenários BDD com PO e devs.</span></li>
+            <li><span class="step-num">02</span><strong>Estratégia</strong><span>Plano de testes baseado em risco e fluxos críticos.</span></li>
+            <li><span class="step-num">03</span><strong>Automação</strong><span>E2E, API e performance versionados junto ao código.</span></li>
+            <li><span class="step-num">04</span><strong>Pipeline</strong><span>Regressão no CI/CD como gate de qualidade.</span></li>
+            <li><span class="step-num">05</span><strong>Validação</strong><span>Exploratórios e regressão antes de cada release.</span></li>
+          </ol>
+        </div>
       </div>
-      <h2 class="section-title reveal">Cases &amp; experimentos.</h2>
-      <div class="projects-grid">
+    </section>
 
-        <div class="project-card reveal">
-          <a href="https://github.com/flpquineper" target="_blank" rel="noopener" class="project-gh" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          </a>
-          <div class="project-icon">🧪</div>
-          <h3 class="project-name">E2E Automation Framework</h3>
-          <p class="project-desc">Framework de automação end-to-end com Playwright + TypeScript, page objects, fixtures customizadas e relatórios HTML integrados ao CI.</p>
-          <div class="project-tags">
-            <span class="proj-tag">PLAYWRIGHT</span>
-            <span class="proj-tag">TYPESCRIPT</span>
-            <span class="proj-tag">POM</span>
-            <span class="proj-tag">CI/CD</span>
+    <!-- 03 ENTREGAS -->
+    <section class="section" id="entregas">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">03 · Entregas</span>
+          <h2 class="section-title">Impacto que eu entreguei.</h2>
+          <p class="section-lead">Desafio, o que foi feito e o resultado — em projetos reais.</p>
+        </header>
+
+        <div class="case-list">
+          <article class="case reveal">
+            <div class="case-meta">
+              <span class="case-company">Atlas Technologies</span>
+              <span class="case-tag">Automação E2E</span>
+            </div>
+            <h3 class="case-title">Framework de automação Playwright para fluxos de alto tráfego</h3>
+            <div class="case-body">
+              <div><span class="case-label">Desafio</span><p>Regressões longas e manuais em uma plataforma com 22M de usuários mensais, onde falhas impactam diretamente o engajamento.</p></div>
+              <div><span class="case-label">Entrega</span><p>Desenvolvi e escalei um framework de automação com Playwright, cobrindo os fluxos críticos e integrado ao ciclo ágil da squad.</p></div>
+              <div><span class="case-label">Resultado</span><p class="case-result">Menor tempo de execução da regressão e cobertura ampliada nos fluxos de maior tráfego.</p></div>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-meta">
+              <span class="case-company">Atlas Technologies</span>
+              <span class="case-tag">Retenção &amp; engajamento</span>
+            </div>
+            <h3 class="case-title">Qualidade em features de retenção e tempo de tela</h3>
+            <div class="case-body">
+              <div><span class="case-label">Desafio</span><p>Funcionalidades críticas focadas em recorrência, ligadas diretamente às métricas de sucesso da plataforma.</p></div>
+              <div><span class="case-label">Entrega</span><p>Planejamento e execução de testes E2E em Scrum, com cenários BDD definidos antes do desenvolvimento.</p></div>
+              <div><span class="case-label">Resultado</span><p class="case-result">Features entregues com alta performance e aderência aos requisitos de negócio.</p></div>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-meta">
+              <span class="case-company">DEx01 / Grupo Toyota</span>
+              <span class="case-tag">Multi-país</span>
+            </div>
+            <h3 class="case-title">Estabilidade das plataformas web em toda a LATAM</h3>
+            <div class="case-body">
+              <div><span class="case-label">Desafio</span><p>Sites corporativos de uma das maiores montadoras do mundo, em múltiplos países e idiomas, com padrões globais rígidos.</p></div>
+              <div><span class="case-label">Entrega</span><p>Regressão, exploratórios e automação — de unitários a E2E e performance — sobre os fluxos críticos de negócio.</p></div>
+              <div><span class="case-label">Resultado</span><p class="case-result">Localização, performance e features validadas para milhares de usuários diários.</p></div>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-meta">
+              <span class="case-company">Atlas Technologies</span>
+              <span class="case-tag">API</span>
+            </div>
+            <h3 class="case-title">Validação de integrações via testes de API</h3>
+            <div class="case-body">
+              <div><span class="case-label">Desafio</span><p>Integrações entre serviços precisavam de garantia de segurança, performance e contrato.</p></div>
+              <div><span class="case-label">Entrega</span><p>Suites de testes de API automatizados e manuais no Postman, cobrindo cenários positivos, negativos e de borda.</p></div>
+              <div><span class="case-label">Resultado</span><p class="case-result">Integrações validadas antes de chegar ao usuário, reduzindo o risco de falhas em produção.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 TRAJETÓRIA -->
+    <section class="section section-alt" id="trajetoria">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">04 · Experiência</span>
+          <h2 class="section-title">Trajetória.</h2>
+        </header>
+
+        <div class="timeline">
+          <article class="job reveal">
+            <div class="job-side">
+              <span class="job-period">Jul 2026 — Atual</span>
+              <span class="job-mode">Remoto</span>
+            </div>
+            <div class="job-main">
+              <h3 class="job-company">Atlas Technologies · Fatal Model</h3>
+              <p class="job-role">Quality Assurance Engineer</p>
+              <ul class="job-bullets">
+                <li>De volta à Atlas, respondo pela qualidade do produto Fatal Model de ponta a ponta.</li>
+                <li>Planejamento de cenários de teste e da estratégia de automação, priorizando os fluxos críticos do produto.</li>
+                <li>Desenvolvimento e manutenção de testes automatizados, combinados a testes manuais e exploratórios.</li>
+                <li>Execução de regressões para garantir releases estáveis a cada ciclo.</li>
+                <li>Desenvolvimento de projetos e ferramentas internas para uso da empresa, ampliando a produtividade dos times.</li>
+              </ul>
+              <div class="chips"><span>Automação</span><span>Testes manuais</span><span>Regressão</span><span>Planejamento de testes</span><span>Ferramentas internas</span></div>
+            </div>
+          </article>
+
+          <article class="job reveal">
+            <div class="job-side">
+              <span class="job-period">Fev 2026 — Jun 2026</span>
+              <span class="job-mode">Remoto</span>
+            </div>
+            <div class="job-main">
+              <h3 class="job-company">DEx01 / Grupo Toyota</h3>
+              <p class="job-role">Quality Assurance Engineer</p>
+              <ul class="job-bullets">
+                <li>Qualidade e estabilidade das plataformas web de uma das maiores montadoras do mundo, impactando milhares de usuários diariamente.</li>
+                <li>Manutenção e validação dos sites corporativos em toda a LATAM — localização, performance e features para múltiplos países e idiomas.</li>
+                <li>Testes de regressão e exploratórios em fluxos críticos de negócio, alinhados aos padrões globais de qualidade da marca.</li>
+                <li>Testes automatizados de unitários a end-to-end, incluindo performance, simulando fluxos reais de usuários.</li>
+              </ul>
+              <div class="chips"><span>Playwright</span><span>K6</span><span>Regressão</span><span>i18n</span></div>
+            </div>
+          </article>
+
+          <article class="job reveal">
+            <div class="job-side">
+              <span class="job-period">Abr 2023 — Abr 2026</span>
+              <span class="job-mode">Remoto</span>
+            </div>
+            <div class="job-main">
+              <h3 class="job-company">Atlas Technologies</h3>
+              <p class="job-role">Quality Assurance Engineer</p>
+              <ul class="job-bullets">
+                <li>Qualidade de funcionalidades críticas focadas em retenção e engajamento, com impacto direto nas métricas da plataforma.</li>
+                <li>Desenvolvimento e escala de frameworks Playwright, reduzindo o tempo de regressão e ampliando a cobertura em fluxos de alto tráfego.</li>
+                <li>Testes E2E planejados e executados em Agile/Scrum, com alta aderência aos requisitos de negócio.</li>
+                <li>Testes de API automatizados e manuais no Postman para segurança, performance e integrações.</li>
+                <li>Cenários em BDD/Gherkin e participação ativa nas cerimônias ágeis, alinhando qualidade aos objetivos da squad.</li>
+              </ul>
+              <div class="chips"><span>Playwright</span><span>TypeScript</span><span>Postman</span><span>BDD</span><span>Scrum</span></div>
+            </div>
+          </article>
+
+          <article class="job job-compact reveal">
+            <div class="job-side">
+              <span class="job-period">2017 — 2023</span>
+              <span class="job-mode">RS, Brasil</span>
+            </div>
+            <div class="job-main">
+              <h3 class="job-company">Área comercial</h3>
+              <p class="job-role">Representante Comercial · Orla Bardot, Magnum Group</p>
+              <p class="job-note">Gestão e expansão de carteira de clientes no RS, superando metas de vendas. Base sólida em comunicação, negociação e resolução de problemas — hoje aplicada no diálogo entre QA, produto e negócio.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 STACK -->
+    <section class="section" id="stack">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">05 · Stack</span>
+          <h2 class="section-title">Ferramentas &amp; competências.</h2>
+        </header>
+
+        <div class="stack-grid">
+          <div class="stack-group reveal">
+            <h3>Automação</h3>
+            <div class="chips"><span class="chip-strong">Playwright</span><span>Cypress</span></div>
+          </div>
+          <div class="stack-group reveal">
+            <h3>API</h3>
+            <div class="chips"><span class="chip-strong">Postman</span><span>Insomnia</span><span>REST Assured</span><span>Swagger</span></div>
+          </div>
+          <div class="stack-group reveal">
+            <h3>Performance</h3>
+            <div class="chips"><span class="chip-strong">K6</span></div>
+          </div>
+          <div class="stack-group reveal">
+            <h3>Linguagens</h3>
+            <div class="chips"><span class="chip-strong">TypeScript</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>Bash</span></div>
+          </div>
+          <div class="stack-group reveal">
+            <h3>CI/CD &amp; DevOps</h3>
+            <div class="chips"><span>GitHub Actions</span><span>Docker</span><span>Git</span><span>AWS (familiar)</span></div>
+          </div>
+          <div class="stack-group reveal">
+            <h3>Métodos</h3>
+            <div class="chips"><span>Shift-left</span><span>BDD</span><span>Gherkin</span><span>Scrum</span><span>Kanban</span></div>
+          </div>
+          <div class="stack-group reveal">
+            <h3>Gestão de testes</h3>
+            <div class="chips"><span>Jira</span><span>XRay</span><span>AIO Tests</span><span>Trello</span></div>
+          </div>
+          <div class="stack-group reveal">
+            <h3>Bancos de dados</h3>
+            <div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span></div>
           </div>
         </div>
 
-        <div class="project-card reveal">
-          <a href="https://github.com/flpquineper" target="_blank" rel="noopener" class="project-gh" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <div class="soft reveal">
+          <h3>Soft skills</h3>
+          <p>Escrita clara e concisa · Escuta ativa · Feedback construtivo · Resolução de problemas · Pensamento crítico · Atenção aos detalhes · Trabalho em equipe · Proatividade · Adaptabilidade</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 PROJETOS -->
+    <section class="section section-alt" id="projetos">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">06 · Projetos</span>
+          <h2 class="section-title">Laboratório &amp; estudos.</h2>
+        </header>
+
+        <div class="project-grid">
+          <a class="project reveal" href="https://github.com/flpquineper" target="_blank" rel="noopener">
+            <h3>E2E Automation Framework</h3>
+            <p>Playwright + TypeScript com page objects, fixtures customizadas e relatórios HTML integrados ao CI.</p>
+            <div class="chips"><span>Playwright</span><span>TypeScript</span><span>POM</span><span>CI/CD</span></div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
           </a>
-          <div class="project-icon">⚡</div>
-          <h3 class="project-name">Performance Suite com K6</h3>
-          <p class="project-desc">Suite de testes de carga e stress com K6, simulando picos de tráfego e gerando métricas de latência, throughput e error rate em dashboards.</p>
-          <div class="project-tags">
-            <span class="proj-tag">K6</span>
-            <span class="proj-tag">JAVASCRIPT</span>
-            <span class="proj-tag">PERFORMANCE</span>
-            <span class="proj-tag">GRAFANA</span>
+          <a class="project reveal" href="https://github.com/flpquineper" target="_blank" rel="noopener">
+            <h3>Performance Suite com K6</h3>
+            <p>Testes de carga e stress simulando picos de tráfego, com métricas de latência, throughput e error rate.</p>
+            <div class="chips"><span>K6</span><span>JavaScript</span><span>Grafana</span></div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project reveal" href="https://github.com/flpquineper" target="_blank" rel="noopener">
+            <h3>BDD API Testing</h3>
+            <p>Cenários de API em Gherkin com validação de contratos, integrações e schemas via REST Assured e Postman/Newman.</p>
+            <div class="chips"><span>BDD</span><span>Gherkin</span><span>REST Assured</span></div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project reveal" href="https://github.com/flpquineper" target="_blank" rel="noopener">
+            <h3>QA Pipeline GitHub Actions</h3>
+            <p>Pipeline com lint, unitários, E2E e deploy gating executando em paralelo em containers Docker.</p>
+            <div class="chips"><span>GitHub Actions</span><span>Docker</span><span>CI/CD</span></div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 EDUCAÇÃO -->
+    <section class="section" id="educacao">
+      <div class="container two-col">
+        <header class="section-head reveal">
+          <span class="eyebrow">07 · Formação</span>
+          <h2 class="section-title">Aprendizado contínuo.</h2>
+        </header>
+        <ul class="edu-list">
+          <li class="reveal">
+            <div><h3>Análise e Desenvolvimento de Sistemas</h3><p>Senac · Tecnólogo</p></div>
+            <span class="edu-status">Formado</span>
+          </li>
+          <li class="reveal">
+            <div><h3>Mentoria 2.0 — Júlio de Lima</h3><p>Técnicas e mentalidade em qualidade de software</p></div>
+            <span class="edu-status">Concluído</span>
+          </li>
+          <li class="reveal">
+            <div><h3>Playwright Zombie Edition</h3><p>Udemy · Fernando Papito</p></div>
+            <span class="edu-status">Concluído</span>
+          </li>
+          <li class="reveal">
+            <div><h3>Teste de Software: Seja um Expert</h3><p>Udemy</p></div>
+            <span class="edu-status">Concluído</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 CONTATO -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span class="eyebrow">08 · Contato</span>
+          <h2 class="cta-title">Vamos construir qualidade juntos.</h2>
+          <p class="cta-text">Procurando um QA Engineer com foco em automação e impacto real em produto? Vamos conversar — respondo rápido.</p>
+          <div class="cta-actions">
+            <a href="mailto:luisfelipequineperjr@gmail.com" class="btn btn-primary">luisfelipequineperjr@gmail.com</a>
+            <a href="https://www.linkedin.com/in/luis-felipe-quineper-jr-/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          </div>
+          <div class="cta-links">
+            <a href="https://github.com/flpquineper" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/felipequineperjr" target="_blank" rel="noopener">Instagram</a>
+            <a href="tel:+5553991148588">+55 53 99114-8588</a>
           </div>
         </div>
-
-        <div class="project-card reveal">
-          <a href="https://github.com/flpquineper" target="_blank" rel="noopener" class="project-gh" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          </a>
-          <div class="project-icon">🔗</div>
-          <h3 class="project-name">BDD API Testing</h3>
-          <p class="project-desc">Cenários de teste de API modelados em Gherkin com validação de contratos, integrações e schemas via REST Assured e Postman/Newman.</p>
-          <div class="project-tags">
-            <span class="proj-tag">BDD</span>
-            <span class="proj-tag">GHERKIN</span>
-            <span class="proj-tag">POSTMAN</span>
-            <span class="proj-tag">REST ASSURED</span>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <a href="https://github.com/flpquineper" target="_blank" rel="noopener" class="project-gh" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          </a>
-          <div class="project-icon">🛡️</div>
-          <h3 class="project-name">QA Pipeline GitHub Actions</h3>
-          <p class="project-desc">Pipeline completo de qualidade com lint, testes unitários, E2E e deploy gating — executando paralelamente em containers Docker.</p>
-          <div class="project-tags">
-            <span class="proj-tag">GITHUB ACTIONS</span>
-            <span class="proj-tag">DOCKER</span>
-            <span class="proj-tag">CI/CD</span>
-          </div>
-        </div>
-
       </div>
-      <div class="projects-footer reveal">
-        <a href="https://github.com/flpquineper" target="_blank" rel="noopener" class="projects-more">
-          &gt; mais projetos em github.com/flpquineper
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 04 - TRAJETÓRIA -->
-  <section class="section" id="trajetoria">
-    <div class="container">
-      <div class="section-label reveal">
-        <span class="section-num">04</span>
-        <span class="section-divider">———</span>
-        <span>TRAJETÓRIA</span>
-      </div>
-      <h2 class="section-title reveal">Onde já entreguei valor.</h2>
-      <div class="timeline">
+  </main>
 
-        <div class="timeline-entry reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-company">DEx01 / Grupo Toyota</h3>
-                <p class="timeline-role">Quality Assurance Engineer</p>
-              </div>
-              <span class="timeline-period">Fev. 2026 — Atualmente</span>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Garanto a qualidade e a estabilidade das plataformas web de uma das maiores montadoras de veículos do mundo, impactando milhares de usuários diariamente.</li>
-              <li>Atuo na manutenção e validação dos sites corporativos em todo o território LATAM, assegurando localização, performance e funcionamento de features para múltiplos países e idiomas.</li>
-              <li>Executo testes de regressão e exploratórios em fluxos críticos de negócio, mitigando riscos e garantindo o alinhamento com os rígidos padrões de qualidade globais da marca.</li>
-              <li>Garanto qualidade através de testes automatizados — de unitários a end-to-end — simulando fluxos dos usuários.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-entry reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-company">Atlas Technologies</h3>
-                <p class="timeline-role">Quality Assurance Engineer</p>
-              </div>
-              <span class="timeline-period">Abr. 2023 — Abr. 2026</span>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Assegurei a qualidade de funcionalidades críticas focadas na retenção e engajamento, impactando diretamente as métricas de sucesso da plataforma.</li>
-              <li>Planejei e executei testes E2E em ambiente Agile/Scrum com Playwright, com alta performance e aderência aos requisitos de negócio.</li>
-              <li>Desenvolvi e escalei frameworks de automação com Playwright, reduzindo tempo de regressão e ampliando cobertura em fluxos de alto tráfego.</li>
-              <li>Validei segurança, performance e integrações com testes de API automatizados e manuais no Postman.</li>
-              <li>Modelei cenários de teste em BDD/Gherkin, minimizando ambiguidades nos requisitos antes do desenvolvimento.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 05 - EDUCAÇÃO -->
-  <section class="section" id="educacao">
-    <div class="container">
-      <div class="section-label reveal">
-        <span class="section-num">05</span>
-        <span class="section-divider">———</span>
-        <span>EDUCAÇÃO &amp; CERTIFICAÇÕES</span>
-      </div>
-      <h2 class="section-title reveal">Aprendizado contínuo.</h2>
-      <div class="edu-grid">
-
-        <div class="edu-card reveal">
-          <div class="edu-icon">🎓</div>
-          <h3 class="edu-name">Análise e Desenvolvimento de Sistemas</h3>
-          <p class="edu-school">Senac</p>
-          <span class="edu-badge">TECNÓLOGO · FORMADO</span>
-          <p class="edu-desc">Formação completa em desenvolvimento de software, abrangendo lógica, engenharia de software, bancos de dados e arquitetura de sistemas.</p>
-        </div>
-
-        <div class="edu-card reveal">
-          <div class="edu-icon">🏆</div>
-          <h3 class="edu-name">Mentoria 2.0 — Júlio de Lima</h3>
-          <p class="edu-school">Mentoria especializada</p>
-          <span class="edu-badge">CONCLUÍDO</span>
-          <p class="edu-desc">Aperfeiçoamento de técnicas e mentalidade focadas em qualidade de software, com foco prático em práticas modernas de QA.</p>
-        </div>
-
-        <div class="edu-card reveal">
-          <div class="edu-icon">📜</div>
-          <h3 class="edu-name">Playwright Zombie Edition</h3>
-          <p class="edu-school">Udemy · Fernando Papito</p>
-          <span class="edu-badge">CONCLUÍDO</span>
-          <p class="edu-desc">Domínio do framework Playwright para automação de testes E2E robustos e escaláveis em aplicações web modernas.</p>
-        </div>
-
-        <div class="edu-card reveal">
-          <div class="edu-icon">📋</div>
-          <h3 class="edu-name">Teste de Software: Seja um Expert</h3>
-          <p class="edu-school">Udemy</p>
-          <span class="edu-badge">CONCLUÍDO</span>
-          <p class="edu-desc">Fundamentos sólidos de testes de software, técnicas, estratégias e impulsionamento de carreira em QA.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 06 - CONTATO -->
-  <section class="section" id="contato">
-    <div class="container">
-      <div class="section-label reveal">
-        <span class="section-num">06</span>
-        <span class="section-divider">———</span>
-        <span>CONTATO</span>
-      </div>
-      <h2 class="section-title reveal">Vamos construir qualidade juntos.</h2>
-      <div class="contact-grid">
-        <div class="contact-main reveal">
-          <p class="contact-terminal">&gt; say_hello.sh</p>
-          <h3 class="contact-heading">Aberto para novas oportunidades em QA.</h3>
-          <p class="contact-text">Se você procura um QA Engineer com paixão por automação e impacto real em produto, vamos conversar. Respondo rápido.</p>
-          <div class="contact-info">
-            <div class="contact-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 17z"/></svg>
-              <span>+55 53 99114-8588</span>
-            </div>
-            <div class="contact-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Pelotas, RS · Brasil · Remoto</span>
-            </div>
-          </div>
-        </div>
-        <div class="contact-socials">
-          <a href="https://github.com/flpquineper" target="_blank" rel="noopener" class="social-card reveal">
-            <div class="social-card-top">
-              <span class="social-card-label">GITHUB</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <span class="social-card-handle">@flpquineper</span>
-          </a>
-          <a href="https://linkedin.com/in/luisfelipequineperjr" target="_blank" rel="noopener" class="social-card reveal">
-            <div class="social-card-top">
-              <span class="social-card-label">LINKEDIN</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <span class="social-card-handle">Luis Felipe Quineper Jr</span>
-          </a>
-          <a href="https://instagram.com/felipequineperjr" target="_blank" rel="noopener" class="social-card reveal">
-            <div class="social-card-top">
-              <span class="social-card-label">INSTAGRAM</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <span class="social-card-handle">@felipequineperjr</span>
-          </a>
-          <a href="mailto:luisfelipequineperjr@gmail.com" class="social-card reveal">
-            <div class="social-card-top">
-              <span class="social-card-label">EMAIL</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <span class="social-card-handle">luisfelipequineperjr@gmail.com</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer-container">
-      <span class="footer-copy">© 2026 Luis Felipe Quineper Jr. — Crafted with care.</span>
-      <span class="footer-status">
-        <span class="dot-green"></span>Disponível para novos projetos
-      </span>
+    <div class="container footer-inner">
+      <span>© 2026 Luis Felipe Quineper Jr.</span>
+      <a href="#hero" class="back-top">Voltar ao topo ↑</a>
     </div>
   </footer>
 
